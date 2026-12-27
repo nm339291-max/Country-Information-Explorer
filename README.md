@@ -1,16 +1,106 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 🌍 Country Information Explorer
 
-Currently, two official plugins are available:
+A React-based web application that allows users to explore countries around the world with search, filters, detailed information, favourites, and country comparison features.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
 
-## React Compiler
+- Search countries by name, capital, region, or country code.
+- Filter countries by region and language.
+- Sort countries by name, population, and area.
+- View detailed country information.
+- View country flags and basic information.
+- Add countries to favourites.
+- Compare up to two countries.
+- User registration and login interface.
+- Responsive and user-friendly interface.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Technologies Used
 
-## Expanding the ESLint configuration
+- React.js
+- JavaScript
+- CSS3
+- Vite
+- React Router DOM
+- Lucide React
+- REST Countries API
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📂 Project Structure
+
+```text
+Country-Information-Explorer/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── context/
+│   │   └── AuthContext.jsx
+│   ├── pages/
+│   │   ├── CountryDetails.jsx
+│   │   ├── Login.jsx
+│   │   └── Register.jsx
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+## 💻 Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/nm339291-max/Country-Information-Explorer.git
+```
+
+### 2. Open the project folder
+
+```bash
+cd Country-Information-Explorer
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure the API key
+
+Create a `.env` file in the root directory and add:
+
+```env
+VITE_REST_COUNTRIES_API_KEY=YOUR_API_KEY
+```
+
+Replace `YOUR_API_KEY` with your REST Countries API key.
+
+### 5. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+## 🌐 API Used
+
+REST Countries API
+
+https://restcountries.com/
+
+## 👨‍💻 Project Information
+
+**Project Name:** Country Information Explorer
+
+**Project Code:** PS-46
+
+**Project Type:** Frontend Web Development
+
+**Framework:** React.js
+
+---
+
+Developed as part of the Full Stack Development – Front End Frameworks project.
