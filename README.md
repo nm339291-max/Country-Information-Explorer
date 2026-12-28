@@ -25,11 +25,21 @@ A React-based web application that allows users to explore countries around the 
 - Lucide React
 - REST Countries API
 
+## 📸 Project Screenshots
+
+### Dashboard
+
+![Country Information Explorer Dashboard](public/screenshots/dashboard.jpeg)
+
 ## 📂 Project Structure
 
 ```text
 Country-Information-Explorer/
 ├── public/
+│   ├── screenshots/
+│   │   └── dashboard.jpeg
+│   ├── favicon.svg
+│   └── icons.svg
 ├── src/
 │   ├── assets/
 │   ├── context/
@@ -43,8 +53,10 @@ Country-Information-Explorer/
 │   ├── index.css
 │   └── main.jsx
 ├── .gitignore
+├── index.html
 ├── package.json
-└── README.md
+├── package-lock.json
+└── vite.config.js
 ```
 
 ## 💻 Installation and Setup
@@ -77,6 +89,8 @@ VITE_REST_COUNTRIES_API_KEY=YOUR_API_KEY
 
 Replace `YOUR_API_KEY` with your REST Countries API key.
 
+**Note:** Never upload your `.env` file or API key to GitHub.
+
 ### 5. Start the development server
 
 ```bash
@@ -87,9 +101,11 @@ Open the local URL displayed in your terminal.
 
 ## 🌐 API Used
 
-REST Countries API
+**REST Countries API**
 
 https://restcountries.com/
+
+Used to retrieve country information such as names, flags, population, capital, region, languages, and currencies.
 
 ## 👨‍💻 Project Information
 
@@ -100,6 +116,8 @@ https://restcountries.com/
 **Project Type:** Frontend Web Development
 
 **Framework:** React.js
+
+**Repository:** https://github.com/nm339291-max/Country-Information-Explorer
 
 ---
 
