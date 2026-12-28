@@ -27,9 +27,25 @@ A React-based web application that allows users to explore countries around the 
 
 ## 📸 Project Screenshots
 
-### Dashboard
+### 1. Dashboard
 
 ![Country Information Explorer Dashboard](public/screenshots/dashboard.jpeg)
+
+### 2. Country Details
+
+![Country Details](public/screenshots/country-details.jpeg)
+
+### 3. Login Page
+
+![Login Page](public/screenshots/login.jpeg)
+
+### 4. Registration Page
+
+![Registration Page](public/screenshots/register.jpeg)
+
+### 5. Favourites and Compare
+
+![Favourites and Compare](public/screenshots/favourites-compare.jpeg)
 
 ## 📂 Project Structure
 
@@ -37,7 +53,11 @@ A React-based web application that allows users to explore countries around the 
 Country-Information-Explorer/
 ├── public/
 │   ├── screenshots/
-│   │   └── dashboard.jpeg
+│   │   ├── dashboard.jpeg
+│   │   ├── country-details.jpeg
+│   │   ├── login.jpeg
+│   │   ├── register.jpeg
+│   │   └── favourites-compare.jpeg
 │   ├── favicon.svg
 │   └── icons.svg
 ├── src/
