@@ -142,3 +142,11 @@ Used to retrieve country information such as names, flags, population, capital, 
 ---
 
 Developed as part of the Full Stack Development – Front End Frameworks project.
+
+---
+
+## 🌐 Live Website
+
+Visit the deployed project here:
+
+[🚀 Open Country Information Explorer](https://country-information-explorer-eta.vercel.app/)
