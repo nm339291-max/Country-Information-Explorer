@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+  import { useEffect, useMemo, useState } from "react";
 import {
-  Search,
   Heart,
   Globe2,
   Users,
@@ -18,6 +17,9 @@ import CountryDetails from "./pages/CountryDetails";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import { useAuth } from "./context/AuthContext";
+import CountryCard from "./components/CountryCard";
+import SearchBar from "./components/SearchBar";
+import FilterPanel from "./components/FilterPanel";
 
 const API_URL = "https://api.restcountries.com/countries/v5";
 const API_KEY = import.meta.env.VITE_REST_COUNTRIES_API_KEY;
@@ -274,125 +276,6 @@ function normaliseCountry(country) {
   };
 }
 
-function CountryCard({
-  country,
-  isFavourite,
-  onFavourite,
-  isCompared,
-  onCompare,
-  onDetails,
-}) {
-  return (
-    <article style={styles.card}>
-      {country.flag ? (
-        <img
-          src={country.flag}
-          alt={`${country.name} flag`}
-          style={styles.flag}
-          onError={(event) => {
-            event.currentTarget.style.display = "none";
-          }}
-        />
-      ) : (
-        <div
-          style={{
-            ...styles.flag,
-            display: "grid",
-            placeItems: "center",
-          }}
-        >
-          <span style={{ fontSize: "55px" }}>
-            {country.flagEmoji || "🌍"}
-          </span>
-        </div>
-      )}
-
-      <div style={styles.cardBody}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            gap: "10px",
-            alignItems: "flex-start",
-          }}
-        >
-          <div>
-            <h3 style={{ margin: "0 0 5px", fontSize: "20px" }}>
-              {country.name}
-            </h3>
-
-            <p style={{ ...styles.muted, margin: 0 }}>
-              {country.officialName}
-            </p>
-          </div>
-
-          <button
-            onClick={() => onFavourite(country.id)}
-            aria-label="Toggle favourite"
-            title={isFavourite ? "Remove favourite" : "Add favourite"}
-            style={{
-              border: "none",
-              background: "transparent",
-              color: isFavourite ? "#e54862" : "#8995a8",
-              cursor: "pointer",
-              fontSize: "22px",
-            }}
-          >
-            <Heart
-              size={22}
-              fill={isFavourite ? "#e54862" : "none"}
-            />
-          </button>
-        </div>
-
-        <div style={{ marginTop: "15px", ...styles.muted }}>
-          <p><strong>Capital:</strong> {country.capital}</p>
-          <p><strong>Region:</strong> {country.region}</p>
-          <p>
-            <strong>Population:</strong>{" "}
-            {formatNumber(country.population)}
-          </p>
-          <p>
-            <strong>Area:</strong>{" "}
-            {formatNumber(country.area)} km²
-          </p>
-          <p><strong>Currency:</strong> {country.currencies}</p>
-          <p>
-            <strong>Languages:</strong>{" "}
-            {country.languages.join(", ") || "Not available"}
-          </p>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            gap: "8px",
-            marginTop: "14px",
-            flexWrap: "wrap",
-          }}
-        >
-          <button
-            style={{
-              ...styles.smallButton,
-              background: isCompared ? "#e8f2ff" : "white",
-            }}
-            onClick={() => onCompare(country)}
-          >
-            {isCompared ? "Remove compare" : "Compare"}
-          </button>
-
-          <button
-            style={styles.button}
-            onClick={() => onDetails(country.code)}
-          >
-            View Details
-          </button>
-        </div>
-      </div>
-    </article>
-  );
-}
-
 function Dashboard() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
@@ -492,8 +375,7 @@ function Dashboard() {
       setLoading(false);
     }
   }
-
-  useEffect(() => {
+    useEffect(() => {
     loadCountries();
   }, []);
 
@@ -774,8 +656,7 @@ function Dashboard() {
             </div>
           ))}
         </section>
-
-        <section>
+                <section>
           <div
             style={{
               display: "flex",
@@ -807,53 +688,16 @@ function Dashboard() {
           </div>
 
           <div style={styles.controls}>
-            <div
-              style={{
-                ...styles.input,
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-              }}
-            >
-              <Search size={19} color="#718096" />
+            <SearchBar search={search} setSearch={setSearch} />
 
-              <input
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search country, capital or code..."
-                style={{
-                  border: "none",
-                  outline: "none",
-                  width: "100%",
-                  background: "transparent",
-                  color: "#17233d",
-                }}
-              />
-            </div>
-
-            <select
-              style={styles.select}
-              value={region}
-              onChange={(event) => setRegion(event.target.value)}
-            >
-              {regions.map((item) => (
-                <option key={item} value={item}>
-                  {item === "All" ? "All regions" : item}
-                </option>
-              ))}
-            </select>
-
-            <select
-              style={styles.select}
-              value={language}
-              onChange={(event) => setLanguage(event.target.value)}
-            >
-              {languages.map((item) => (
-                <option key={item} value={item}>
-                  {item === "All" ? "All languages" : item}
-                </option>
-              ))}
-            </select>
+            <FilterPanel
+              selectedRegion={region}
+              selectedLanguage={language}
+              regions={regions}
+              languages={languages}
+              setSelectedRegion={setRegion}
+              setSelectedLanguage={setLanguage}
+            />
 
             <select
               style={styles.select}
@@ -1114,7 +958,7 @@ function Dashboard() {
         <div style={{ marginTop: "8px" }}>
           Made with{" "}
           <span style={{ color: "#ff3b5c", fontSize: "20px" }}>❤️</span>
-          {" "}by <strong>Nabin</strong>
+          {" "}by <strong>Nabin and Ritik</strong>
         </div>
 
         <div style={{ marginTop: "8px", fontSize: "12px", color: "#dceaff" }}>
