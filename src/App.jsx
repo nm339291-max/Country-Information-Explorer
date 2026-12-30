@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import {
   Search,
@@ -151,9 +150,12 @@ const styles = {
   },
   footer: {
     textAlign: "center",
-    padding: "25px",
-    color: "#718096",
-    fontSize: "13px",
+    padding: "30px 20px",
+    marginTop: "30px",
+    background: "linear-gradient(120deg, #102a56, #1765a8)",
+    color: "#ffffff",
+    fontSize: "14px",
+    lineHeight: 1.8,
   },
 };
 
@@ -1105,7 +1107,19 @@ function Dashboard() {
       </main>
 
       <footer style={styles.footer}>
-        Country Information Explorer | Full Stack Development Project
+        <div style={{ fontSize: "16px", fontWeight: "bold" }}>
+          Country Information Explorer
+        </div>
+
+        <div style={{ marginTop: "8px" }}>
+          Made with{" "}
+          <span style={{ color: "#ff3b5c", fontSize: "20px" }}>❤️</span>
+          {" "}by <strong>Nabin</strong>
+        </div>
+
+        <div style={{ marginTop: "8px", fontSize: "12px", color: "#dceaff" }}>
+          © 2026 Country Information Explorer | Full Stack Development Project
+        </div>
       </footer>
     </div>
   );
