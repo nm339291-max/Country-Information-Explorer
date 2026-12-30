@@ -1,4 +1,5 @@
-  import { useEffect, useMemo, useState } from "react";
+
+import { useEffect, useMemo, useState } from "react";
 import {
   Heart,
   Globe2,
@@ -11,11 +12,13 @@ import {
   UserCircle,
 } from "lucide-react";
 
-import { Routes, Route, useNavigate } from "react-router-dom";
+import { Routes, Route, useNavigate, Navigate } from "react-router-dom";
 
 import CountryDetails from "./pages/CountryDetails";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import MyCountryRecords from "./pages/MyCountryRecords";
+
 import { useAuth } from "./context/AuthContext";
 import CountryCard from "./components/CountryCard";
 import SearchBar from "./components/SearchBar";
@@ -375,7 +378,8 @@ function Dashboard() {
       setLoading(false);
     }
   }
-    useEffect(() => {
+
+  useEffect(() => {
     loadCountries();
   }, []);
 
@@ -656,7 +660,8 @@ function Dashboard() {
             </div>
           ))}
         </section>
-                <section>
+
+        <section>
           <div
             style={{
               display: "flex",
@@ -789,6 +794,15 @@ function Dashboard() {
               />
               Clear filters
             </button>
+
+            {user && (
+              <button
+                style={styles.button}
+                onClick={() => navigate("/my-records")}
+              >
+                My Country Records
+              </button>
+            )}
           </div>
         </section>
 
@@ -968,6 +982,15 @@ function Dashboard() {
     </div>
   );
 }
+function ProtectedRoute({ children }) {
+  const { user } = useAuth();
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
 
 export default function App() {
   return (
@@ -982,6 +1005,11 @@ export default function App() {
       <Route path="/login" element={<Login />} />
 
       <Route path="/register" element={<Register />} />
+
+      <Route
+        path="/my-records"
+        element={<MyCountryRecords />}
+      />
 
       <Route path="*" element={<Dashboard />} />
     </Routes>
